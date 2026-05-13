@@ -1,0 +1,61 @@
+.particles-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: -10;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #ffffff;
+  border-radius: 50%;
+  opacity: 0;
+  box-shadow: 0 0 10px 2px var(--secondary-color), 0 0 20px 5px var(--primary-color);
+  animation: float-particle 15s infinite ease-in-out, twinkle 4s infinite ease-in-out;
+}
+
+/* Dark mode adjustment for visibility */
+.dark .particle {
+  background: #ffffff;
+  box-shadow: 0 0 10px 2px var(--secondary-color), 0 0 20px 5px var(--primary-light);
+}
+
+/* Randomize positions and animation delays/durations using nth-child */
+.particle:nth-child(1) { left: 10%; top: 20%; animation-duration: 18s, 3s; animation-delay: 0s, 1s; }
+.particle:nth-child(2) { left: 25%; top: 80%; animation-duration: 22s, 4s; animation-delay: -5s, 0.5s; width: 3px; height: 3px; }
+.particle:nth-child(3) { left: 40%; top: 40%; animation-duration: 15s, 5s; animation-delay: -2s, 2s; width: 6px; height: 6px; }
+.particle:nth-child(4) { left: 75%; top: 10%; animation-duration: 25s, 3.5s; animation-delay: -10s, 0s; }
+.particle:nth-child(5) { left: 90%; top: 50%; animation-duration: 20s, 4.5s; animation-delay: -1s, 1.5s; width: 5px; height: 5px; }
+.particle:nth-child(6) { left: 80%; top: 80%; animation-duration: 17s, 3s; animation-delay: -8s, 2.5s; }
+.particle:nth-child(7) { left: 15%; top: 60%; animation-duration: 24s, 5s; animation-delay: -3s, 0.2s; width: 2px; height: 2px; }
+.particle:nth-child(8) { left: 55%; top: 20%; animation-duration: 19s, 4s; animation-delay: -7s, 1.8s; }
+.particle:nth-child(9) { left: 60%; top: 75%; animation-duration: 21s, 3.8s; animation-delay: -4s, 0.9s; width: 7px; height: 7px; }
+.particle:nth-child(10) { left: 30%; top: 15%; animation-duration: 16s, 4.2s; animation-delay: -6s, 2.1s; }
+.particle:nth-child(11) { left: 5%; top: 90%; animation-duration: 23s, 5.5s; animation-delay: -12s, 0.4s; width: 3px; height: 3px; }
+.particle:nth-child(12) { left: 95%; top: 25%; animation-duration: 18s, 3.2s; animation-delay: -9s, 1.1s; }
+.particle:nth-child(13) { left: 45%; top: 90%; animation-duration: 20s, 4.8s; animation-delay: -11s, 2.8s; width: 4px; height: 4px; }
+.particle:nth-child(14) { left: 85%; top: 35%; animation-duration: 26s, 3.6s; animation-delay: -2s, 0.7s; }
+.particle:nth-child(15) { left: 20%; top: 45%; animation-duration: 15s, 5.2s; animation-delay: -15s, 1.4s; width: 5px; height: 5px; }
+.particle:nth-child(16) { left: 50%; top: 50%; animation-duration: 22s, 4.1s; animation-delay: -1s, 2.2s; }
+.particle:nth-child(17) { left: 70%; top: 60%; animation-duration: 19s, 3.9s; animation-delay: -14s, 0.3s; width: 3px; height: 3px; }
+.particle:nth-child(18) { left: 35%; top: 65%; animation-duration: 24s, 4.6s; animation-delay: -13s, 1.9s; }
+.particle:nth-child(19) { left: 65%; top: 10%; animation-duration: 17s, 5.1s; animation-delay: -5s, 2.6s; width: 4px; height: 4px; }
+.particle:nth-child(20) { left: 10%; top: 95%; animation-duration: 21s, 3.4s; animation-delay: -10s, 0.8s; }
+
+@keyframes float-particle {
+  0% { transform: translateY(0) translateX(0); }
+  33% { transform: translateY(-30px) translateX(20px); }
+  66% { transform: translateY(-10px) translateX(-20px); }
+  100% { transform: translateY(0) translateX(0); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.5); }
+  50% { opacity: 0.8; transform: scale(1.5); }
+}
